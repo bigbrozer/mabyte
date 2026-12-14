@@ -51,6 +51,8 @@ window.MABYTE_I18N = {
     treeH: "Folder tree",
     treeLede:
       "Every folder sorted by size. Bars compare each item with its parent folder; open a folder with the arrow, or click its name to zoom the map. Tick the box to highlight an item; a highlighted folder includes everything inside it.",
+    makeBtn: "Make a map",
+    makeOpen: "Open the file",
     makeH: "Make a tree.json",
     makeP:
       "Run this in a terminal, then open the file here. The date in the file name helps you tell saved maps apart.",
@@ -185,6 +187,8 @@ window.MABYTE_I18N = {
     treeH: "Arborescence",
     treeLede:
       "Tous les dossiers, triés par taille. Chaque barre compare l’élément à son dossier parent ; ouvrez un dossier avec la flèche, ou cliquez sur son nom pour zoomer sur la carte. Cochez la case pour mettre un élément en évidence : un dossier mis en évidence inclut tout son contenu.",
+    makeBtn: "Créer une carte",
+    makeOpen: "Ouvrir le fichier",
     makeH: "Créer un tree.json",
     makeP:
       "Lancez cette commande dans un terminal, puis ouvrez le fichier ici. La date dans le nom aide à distinguer les cartes enregistrées.",

@@ -54,7 +54,7 @@ compose.yaml        deployment example (read-only, no capabilities); compose.dev
 | File              | What it holds                                                                                                                                                                             | Edit? |
 |-------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|
 | `src/style.css`   | Tailwind entry: `@theme` tokens, `@layer base`, shared components (`@layer components`), plain-CSS rules for the map SVG. See [Styling](#styling-tailwind-css)                          | yes   |
-| `src/index.html`  | Markup: `header` (with the `.welcome` hero), `section.welcome` (drop zone, saved maps), `nav`, `main`, folder-tree section, `footer`,       `dialog#sheet` (saved maps), `#mkbar` + `dialog#mksheet` (highlighted list), `#drop`, `#busy`, `#toast` | yes   |
+| `src/index.html`  | Markup: `header` (with the `.welcome` hero), `section.welcome` (drop zone, saved maps), `nav`, `main`, folder-tree section, `dialog#sheet` (saved maps), `dialog#makedlg` (centered modal: how to make a `tree.json`, opened by `#makeBtn` in the header), `#mkbar` + `dialog#mksheet` (highlighted list), `#drop`, `#busy`, `#toast` | yes   |
 | `src/i18n.js`     | `window.MABYTE_I18N = { en:{…}, fr:{…} }`, all UI strings                                                                                                                                 | yes   |
 | `src/app.js`      | The app. Imports at the top, then everything in one `{ … }` block                                                                                                                         | yes   |
 
@@ -270,7 +270,7 @@ Styling uses **Tailwind CSS v4**, compiled at build time by `@tailwindcss/vite`.
 | Fonts | `--font-sans`, `--font-head`, `--font-mono` | `font-head`… |
 | Type scale (px) | `xs` 13, `sm` 14, `md` 15, `base` 16, `lg` 17, `xl` 20, `2xl` 22, `3xl` 24, `4xl` 26, `5xl` 30, `6xl` 34 | `text-sm`… |
 | Radius | `--radius-ctl` (10 px, buttons and inputs) | `rounded-ctl` |
-| Animations | `--animate-slide` (sheets), `--animate-zin` (map zoom) | `open:animate-slide` |
+| Animations | `--animate-slide` (sheets), `--animate-pop` (centered modals), `--animate-zin` (map zoom) | `open:animate-slide`, `open:animate-pop` |
 
 - `static` keeps every token in the output even when only `var(--color-…)` reads it (the welcome SVG and the map rules do).
 - The type scale **replaces** Tailwind's and has **no line-heights**: text keeps the body's 1.55 unless a `leading-*` says otherwise. Careful: `leading-normal` is 1.5; CSS `normal` is `leading-[normal]`.
@@ -304,6 +304,7 @@ Styling uses **Tailwind CSS v4**, compiled at build time by `@tailwindcss/vite`.
 - **Body classes:**
   - `has-map` toggles the `.mapui` sections and hides `.welcome`;
   - `has-marks` reserves space for the bottom highlight bar.
+- **Dialogs:** side sheets (`dialog.sheet`: saved maps, highlighted list) and the centered "make a map" modal (`#makedlg`) open with `showModal()` (falling back to the `open` attribute), and close with their ✕ button, a click on the backdrop or Esc. The global shortcuts (Esc/Backspace, `/`, M) are ignored while a dialog is open.
 - **Confirming destructive actions:** use a second click on the same button (the `arm()` pattern; the confirmation resets after 3.5 s), not `confirm()`.
 
 ## Testing

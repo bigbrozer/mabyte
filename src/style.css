@@ -47,6 +47,13 @@
 
   --animate-slide: slide 0.22s ease-out;
   --animate-zin: zin 0.32s ease-out;
+  --animate-pop: pop 0.18s ease-out;
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
   @keyframes slide {
     from {
       transform: translateX(40px);

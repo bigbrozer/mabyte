@@ -1093,6 +1093,24 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
     if (e.target === $("sheet")) $("sheet").close();
   });
 
+  /* ---------- "make a map" dialog: how to run tree ---------- */
+  const makeDlg = $("makedlg");
+  $("makeBtn").onclick = () => {
+    try {
+      makeDlg.showModal();
+    } catch (e) {
+      makeDlg.setAttribute("open", "");
+    }
+  };
+  $("makeClose").onclick = $("makeCancel").onclick = () => makeDlg.close();
+  makeDlg.addEventListener("click", (e) => {
+    if (e.target === makeDlg) makeDlg.close();
+  });
+  $("makeOpen").onclick = () => {
+    makeDlg.close();
+    $("file").click();
+  };
+
   /* ---------- highlighted list + CSV export ---------- */
   const sepVal = () =>
     store.get("sep", "") || (lang === "fr" ? ";" : ",");
