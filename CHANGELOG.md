@@ -4,6 +4,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## 26.12.1 - 2026-12-14
+
+### <!-- 0 -->🚀 Features
+
+* **pages**: Publish the app on GitHub Pages
+  Each release also publishes dist/index.html to the orphan gh-pages
+  branch, served at https://bigbrozer.github.io/mabyte/. The README gets
+  a quick start using the online version and a self-host section.
+
 ## 26.12.0 - 2026-12-14
 
 ### <!-- 0 -->🚀 Features
