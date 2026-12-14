@@ -380,7 +380,8 @@ The workflow is the same as the `comfyture` project's.
 - **CD** (`.github/workflows/cd.yaml`), on a `v*.*.*` tag:
   - image tags `<VERSION>`, `<YY.M>` and `latest`;
   - Docker Hub README (from `README.md`);
-  - GitHub release with the changelog section as its body and `mabyte.html` (the built single file) attached.
+  - GitHub release with the changelog section as its body and `mabyte.html` (the built single file) attached;
+  - `dist/index.html` published to the orphan `gh-pages` branch (one commit, replaced on every release), served by GitHub Pages at <https://bigbrozer.github.io/mabyte/>. One-time setting: Settings → Pages → Deploy from a branch, `gh-pages` / `/ (root)`. Pages can't send the `Caddyfile` headers, so the strict CSP only applies to the Docker image.
 - **Release PR:** use the `/release` skill (`.claude/skills/release/SKILL.md`).
   - Title: `Prepare release v<VERSION>`.
   - Body: the `task preview-changelog` output from the `## <VERSION> - <date>` heading, plus a "Test this release" section with the `pr-<N>` image.
