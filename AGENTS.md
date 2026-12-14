@@ -1,10 +1,12 @@
-# AGENTS.md — Disk map (`mabyte.html`)
+# AGENTS.md — mabyte
 
-Guidance for agents and developers working on the disk map viewer.
+Guidance for agents and developers working on **mabyte**: *Map your bytes from tree's JSON files.*
 
 ## What this is
 
-`mabyte.html` is a **single, self-contained, offline web app**. Its job:
+The project is called **mabyte** (always lowercase, also in the UI). Its tagline, "Map your bytes from tree's JSON files", is the description everywhere: `package.json`, the README, the page's `<meta name="description">`, the image labels (`Dockerfile`, `labels` in the CI and CD workflows) and the Docker Hub short description (`cd.yaml`). Change them together.
+
+`mabyte.html` (the release asset) is a **single, self-contained, offline web app**. Its job:
 
 1. Open a disk listing produced by `tree -J` (JSON) from a file picker or drag-and-drop.
 2. Show the listing as:
@@ -29,7 +31,7 @@ Users open the built `dist/index.html` by double-clicking it (`file://`).
 ```
 src/index.html      markup, styled with Tailwind utilities; loads style.css and app.js (Vite's HTML entry)
 src/style.css       Tailwind entry: theme tokens, base rules, shared components, map SVG rules
-src/i18n.js         window.DISKMAP_I18N = { en:{…}, fr:{…} }, all UI strings
+src/i18n.js         window.MABYTE_I18N = { en:{…}, fr:{…} }, all UI strings
 src/app.js          the app: an ES module that imports i18n.js and d3, then one { … } block
 vite.config.js      build settings (Tailwind plugin, single-file output, browser targets)
 package.json        npm scripts; d3-hierarchy and d3-shape; vite, vite-plugin-singlefile, tailwindcss and @tailwindcss/vite (dev)
@@ -52,8 +54,8 @@ compose.yaml        deployment example (read-only, no capabilities); compose.dev
 | File              | What it holds                                                                                                                                                                             | Edit? |
 |-------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|
 | `src/style.css`   | Tailwind entry: `@theme` tokens, `@layer base`, shared components (`@layer components`), plain-CSS rules for the map SVG. See [Styling](#styling-tailwind-css)                          | yes   |
-| `src/index.html`  | Markup: `header`, `.welcome`, `nav`, `main`, folder-tree section, `footer`,       `dialog#sheet` (saved maps), `#mkbar` + `dialog#mksheet` (highlighted list), `#drop`, `#busy`, `#toast` | yes   |
-| `src/i18n.js`     | `window.DISKMAP_I18N = { en:{…}, fr:{…} }`, all UI strings                                                                                                                                | yes   |
+| `src/index.html`  | Markup: `header` (with the `.welcome` hero), `section.welcome` (drop zone, saved maps), `nav`, `main`, folder-tree section, `footer`,       `dialog#sheet` (saved maps), `#mkbar` + `dialog#mksheet` (highlighted list), `#drop`, `#busy`, `#toast` | yes   |
+| `src/i18n.js`     | `window.MABYTE_I18N = { en:{…}, fr:{…} }`, all UI strings                                                                                                                                 | yes   |
 | `src/app.js`      | The app. Imports at the top, then everything in one `{ … }` block                                                                                                                         | yes   |
 
 **d3** comes from npm (`d3-hierarchy`, `d3-shape`), and the bundler keeps only what is used. The app only uses `hierarchy`, `treemap` and `treemapSquarify` (from `d3-hierarchy`) and `arc` (from `d3-shape`). The top of `app.js` collects them in a local `d3` object, so the code still reads `d3.hierarchy(…)`. To use another d3 function, import it from its `d3-*` package and add it to that object. Don't add the full `d3` package.
@@ -143,7 +145,7 @@ There is no framework. Each part of the UI has a function that rebuilds its HTML
 
 | Function                             | Renders                                                                        |
 |--------------------------------------|--------------------------------------------------------------------------------|
-| `header()` / `welcomeHead()`         | Headline (the main finding), subline, key figures                              |
+| `header()`                           | Headline (the main finding), subline, key figures                              |
 | `setFocus(n, sel?)`                  | Navigation; calls `draw` + `panel` + `crumbs` + `tree`                         |
 | `draw(anim)` → `treemap()` / `sun()` | SVG map; then `mark()` applies classes (selection, type isolation, highlights) |
 | `panel()`                            | Side panel: selected item, "what fills", largest files, highlight button       |
@@ -198,6 +200,8 @@ If you add columns, add them at the end so existing scripts that read the CSV ke
 
 ## Persistence
 
+The storage names keep the project's old `diskmap` prefix on purpose: renaming them would lose the maps and preferences users have already saved.
+
 ### `localStorage` (small preferences only; every access goes through `store` with try/catch)
 
 | Key              | Value           |
@@ -236,7 +240,7 @@ Behavior:
 
 ```bash
 node -e "const s=require('fs').readFileSync('src/i18n.js','utf8');
-const D=new Function('window',s+';return window.DISKMAP_I18N')({});const L=Object.keys(D),e=Object.keys(D.en);
+const D=new Function('window',s+';return window.MABYTE_I18N')({});const L=Object.keys(D),e=Object.keys(D.en);
 L.forEach(l=>{const k=Object.keys(D[l]);console.log(l,k.length,'missing:',e.filter(x=>!k.includes(x)),'extra:',k.filter(x=>!e.includes(x)))})"
 ```
 
@@ -296,6 +300,7 @@ Styling uses **Tailwind CSS v4**, compiled at build time by `@tailwindcss/vite`.
   - focus is visible;
   - motion is off under `prefers-reduced-motion`.
 - **Narrow screens:** the layout must work at 400 px wide with no sideways scrolling.
+- **Welcome hero:** with no map open, the header shows the `.welcome` hero: the "mabyte" wordmark (an `h1`, with "byte" in `text-mk`), the `tagline`, `emptySub` and three feature pills (`featMap`, `featLocal`, `featCsv`). It is static markup translated by `applyStatic()`. The map headline (`#headline`, `#subline`) and the small brand row are `.mapui`, so they only show once a map is open.
 - **Body classes:**
   - `has-map` toggles the `.mapui` sections and hides `.welcome`;
   - `has-marks` reserves space for the bottom highlight bar.

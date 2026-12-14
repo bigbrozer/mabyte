@@ -1,14 +1,17 @@
 /* Translations. To add a language: copy the "en" block, change its key (e.g. "de")
    and _name, translate the values, and keep the {placeholders}. The language menu
    picks it up automatically; missing keys fall back to English. */
-window.DISKMAP_I18N = {
+window.MABYTE_I18N = {
   en: {
     _name: "English",
-    brand: "Disk map",
-    titleOf: "Disk map – {name}",
+    brand: "mabyte",
+    tagline: "Map your bytes from tree's JSON files",
+    titleOf: "mabyte – {name}",
     language: "Language",
     load: "Open a map…",
-    emptyH: "Map any disk from a tree listing",
+    featMap: "Treemap and sunburst",
+    featLocal: "Stays in your browser",
+    featCsv: "Highlight and export as CSV",
     emptySub:
       "Open a JSON file made with tree -J. Every map you open is kept in this browser, so you can come back to it later.",
     dropHere: "Drop a tree.json file here",
@@ -135,11 +138,14 @@ window.DISKMAP_I18N = {
   },
   fr: {
     _name: "Français",
-    brand: "Carte du disque",
-    titleOf: "Carte du disque – {name}",
+    brand: "mabyte",
+    tagline: "Cartographiez vos octets à partir des fichiers JSON de tree",
+    titleOf: "mabyte – {name}",
     language: "Langue",
     load: "Ouvrir une carte…",
-    emptyH: "Cartographiez un disque à partir de tree",
+    featMap: "Mosaïque et anneaux",
+    featLocal: "Reste dans votre navigateur",
+    featCsv: "Mise en évidence et export CSV",
     emptySub:
       "Ouvrez un fichier JSON produit par tree -J. Chaque carte ouverte est gardée dans ce navigateur pour y revenir plus tard.",
     dropHere: "Déposez un fichier tree.json ici",

@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Disk map</title>
+    <title>mabyte</title>
     <meta
       name="description"
-      content="Offline disk usage map: open tree -J JSON files, explore them as a treemap or sunburst, and keep past maps in your browser."
+      content="mabyte: map your bytes from tree's JSON files. An offline disk usage map: open tree -J listings, explore them as a treemap or sunburst, and keep past maps in your browser."
     />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -17,7 +17,7 @@
           class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5"
         >
           <div
-            class="flex items-center gap-2.5 font-head text-md leading-[normal] font-semibold opacity-92"
+            class="mapui flex items-center gap-2.5 font-head text-md leading-[normal] font-semibold opacity-92"
           >
             <svg
               class="flex-none"
@@ -45,9 +45,9 @@
                 fill="#fff"
                 opacity=".45"
               /></svg
-            ><span data-i18n="brand">Disk map</span>
+            ><span data-i18n="brand">mabyte</span>
           </div>
-          <div class="flex flex-wrap gap-2">
+          <div class="ml-auto flex flex-wrap gap-2">
             <button class="btn" id="savedBtn" type="button">
               <span data-i18n="saved">Saved maps</span
               ><b
@@ -73,13 +73,55 @@
             />
           </div>
         </div>
+        <div class="welcome mt-10 mb-5 max-[600px]:mt-7">
+          <h1
+            class="flex items-center gap-[0.2em] text-[clamp(64px,12vw,132px)] leading-[0.9] font-bold tracking-[-0.045em]"
+          >
+            <svg
+              class="h-[0.7em] w-auto flex-none"
+              viewBox="0 0 22 22"
+              aria-hidden="true"
+            >
+              <rect x="1" y="1" width="12" height="20" rx="2" fill="#fff" />
+              <rect
+                x="15"
+                y="1"
+                width="6"
+                height="9"
+                rx="2"
+                fill="#fff"
+                opacity=".7"
+              />
+              <rect
+                x="15"
+                y="12"
+                width="6"
+                height="9"
+                rx="2"
+                fill="#fff"
+                opacity=".45"
+              />
+            </svg>
+            <span>ma<span class="text-mk">byte</span></span>
+          </h1>
+          <p
+            class="mt-5 max-w-[28ch] font-head text-[clamp(22px,3vw,34px)] leading-[1.15] font-semibold tracking-[-0.015em]"
+            data-i18n="tagline"
+          >
+            Map your bytes from tree's JSON files
+          </p>
+          <p class="mt-3 max-w-[62ch] text-base opacity-86" data-i18n="emptySub"></p>
+          <ul class="mt-5 flex flex-wrap gap-2 text-sm">
+            <li class="rounded-full bg-white/14 px-3.5 py-1.5" data-i18n="featMap"></li>
+            <li class="rounded-full bg-white/14 px-3.5 py-1.5" data-i18n="featLocal"></li>
+            <li class="rounded-full bg-white/14 px-3.5 py-1.5" data-i18n="featCsv"></li>
+          </ul>
+        </div>
         <h1
           id="headline"
-          class="mt-4.5 mb-1.5 max-w-[24ch] text-[clamp(30px,4.6vw,50px)] leading-[1.05]"
-        >
-          Map any disk from a tree listing
-        </h1>
-        <p class="max-w-[70ch] text-base opacity-86" id="subline"></p>
+          class="mapui mt-4.5 mb-1.5 max-w-[24ch] text-[clamp(30px,4.6vw,50px)] leading-[1.05]"
+        ></h1>
+        <p class="mapui max-w-[70ch] text-base opacity-86" id="subline"></p>
         <div
           class="mapui mt-5 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-px overflow-hidden rounded-xl bg-white/25"
           id="figs"

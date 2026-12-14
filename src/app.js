@@ -63,7 +63,7 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
   };
 
   /* ---------- i18n ---------- */
-  const I18N = window.DISKMAP_I18N || { en: {} };
+  const I18N = window.MABYTE_I18N || { en: {} };
   function pickLang() {
     const want = [
       store.get("lang", ""),
@@ -109,9 +109,9 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
       .forEach((e) =>
         e.setAttribute("aria-label", t(e.dataset.i18nAria)),
       );
-    document.title = root
-      ? t("titleOf", { name: label(root) })
-      : t("brand");
+    document.title = t("titleOf", {
+      name: root ? label(root) : t("tagline"),
+    });
   }
   const sel_ = $("lang");
   sel_.innerHTML = Object.keys(I18N)
@@ -134,7 +134,7 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
       renderMarks();
       if (q.value.trim().length > 1 && res.classList.contains("open"))
         search();
-    } else welcomeHead();
+    }
   };
 
   function esc(s) {
@@ -1358,13 +1358,8 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
     openFile(e.dataTransfer.files[0]);
   });
 
-  function welcomeHead() {
-    $("headline").textContent = t("emptyH");
-    $("subline").textContent = t("emptySub");
-  }
   async function start() {
     applyStatic();
-    welcomeHead();
     renderSaved();
     try {
       db = await openDB();
