@@ -10,12 +10,22 @@
     />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <header>
+  <body class="[&.has-marks]:pb-21">
+    <header class="bg-cob pt-5.5 pb-5 text-white">
       <div class="wrap">
-        <div class="top">
-          <div class="brand">
-            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <div
+          class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5"
+        >
+          <div
+            class="flex items-center gap-2.5 font-head text-md leading-[normal] font-semibold opacity-92"
+          >
+            <svg
+              class="flex-none"
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              aria-hidden="true"
+            >
               <rect x="1" y="1" width="12" height="20" rx="2" fill="#fff" />
               <rect
                 x="15"
@@ -37,9 +47,14 @@
               /></svg
             ><span data-i18n="brand">Disk map</span>
           </div>
-          <div class="acts">
+          <div class="flex flex-wrap gap-2">
             <button class="btn" id="savedBtn" type="button">
-              <span data-i18n="saved">Saved maps</span><b id="savedCount">0</b>
+              <span data-i18n="saved">Saved maps</span
+              ><b
+                id="savedCount"
+                class="rounded-full bg-white/22 px-2 text-xs leading-[22px]"
+                >0</b
+              >
             </button>
             <select
               id="lang"
@@ -47,7 +62,7 @@
               data-i18n-aria="language"
               aria-label="Language"
             ></select>
-            <label class="btn solid" for="file" data-i18n="load"
+            <label class="btn btn-solid" for="file" data-i18n="load"
               >Open tree.json…</label
             >
             <input
@@ -58,23 +73,41 @@
             />
           </div>
         </div>
-        <h1 id="headline">Map any disk from a tree listing</h1>
-        <p class="sub" id="subline"></p>
-        <div class="figs mapui" id="figs"></div>
+        <h1
+          id="headline"
+          class="mt-4.5 mb-1.5 max-w-[24ch] text-[clamp(30px,4.6vw,50px)] leading-[1.05]"
+        >
+          Map any disk from a tree listing
+        </h1>
+        <p class="max-w-[70ch] text-base opacity-86" id="subline"></p>
+        <div
+          class="mapui mt-5 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-px overflow-hidden rounded-xl bg-white/25"
+          id="figs"
+        ></div>
       </div>
     </header>
 
-    <section class="welcome">
-      <div class="wrap wgrid">
-        <label class="dz" for="file" id="dz">
-          <svg viewBox="0 0 320 190" aria-hidden="true">
+    <section class="welcome pt-7 pb-10">
+      <div
+        class="wrap grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-5 max-[860px]:grid-cols-1"
+      >
+        <label
+          class="flex min-h-[380px] cursor-pointer flex-col items-center justify-center gap-3.5 rounded-2xl border-2 border-dashed border-line bg-zone px-5 py-7 text-center transition-colors duration-150 hover:border-hi [&.over]:border-hi"
+          for="file"
+          id="dz"
+        >
+          <svg
+            class="h-auto w-[min(320px,80%)]"
+            viewBox="0 0 320 190"
+            aria-hidden="true"
+          >
             <rect
               x="0"
               y="0"
               width="320"
               height="190"
               rx="12"
-              fill="var(--bg)"
+              fill="var(--color-bg)"
             />
             <rect x="8" y="8" width="150" height="174" rx="6" fill="#2f54eb" />
             <rect x="8" y="8" width="150" height="104" rx="6" fill="#2f54eb" />
@@ -140,33 +173,44 @@
               Pictures
             </text>
           </svg>
-          <h2 data-i18n="dropHere">Drop a tree.json file here</h2>
-          <span class="pb main" data-i18n="choose">Choose a file</span>
-          <p data-i18n="orDrop">or drag it anywhere on this page</p>
+          <h2
+            class="text-[clamp(22px,2.6vw,28px)] leading-[1.15]"
+            data-i18n="dropHere"
+          >
+            Drop a tree.json file here
+          </h2>
+          <span class="pb pb-main" data-i18n="choose">Choose a file</span>
+          <p class="text-mute" data-i18n="orDrop">or drag it anywhere on this page</p>
         </label>
-        <div class="side">
+        <div class="flex flex-col gap-4">
           <section class="card">
-            <h3 data-i18n="saved">Saved maps</h3>
+            <h3 class="card-h" data-i18n="saved">Saved maps</h3>
             <div class="savedHost"></div>
           </section>
           <section class="card">
-            <h3 data-i18n="makeH">Make a tree.json</h3>
-            <div class="cmd">
-              <pre id="c1">
+            <h3 class="card-h" data-i18n="makeH">Make a tree.json</h3>
+            <div class="flex items-start gap-2.5">
+              <pre
+                id="c1"
+                class="flex-1 overflow-x-auto rounded-lg bg-zone px-3 py-2.5 text-sm leading-normal"
+              >
 tree -J -s --du -a -x /home &gt; home-$(date +%F).json</pre
               >
               <button class="pb" data-copy="c1" data-i18n="copy">Copy</button>
             </div>
-            <p class="small" data-i18n-html="makeTips"></p>
+            <p class="mt-2 text-sm text-mute" data-i18n-html="makeTips"></p>
           </section>
         </div>
       </div>
     </section>
 
-    <nav class="bar mapui" aria-label="Map controls">
-      <div class="wrap">
+    <nav
+      class="mapui sticky top-0 z-5 border-b border-line bg-bg"
+      aria-label="Map controls"
+    >
+      <div class="wrap flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5">
         <button
-          class="up"
+          class="grid size-11 flex-none place-items-center rounded-ctl border border-line bg-zone disabled:cursor-default disabled:opacity-40"
           id="up"
           type="button"
           data-i18n-title="upTitle"
@@ -183,7 +227,10 @@ tree -J -s --du -a -x /home &gt; home-$(date +%F).json</pre
             />
           </svg>
         </button>
-        <div id="crumbs"></div>
+        <div
+          id="crumbs"
+          class="flex flex-[1_1_260px] flex-nowrap items-center gap-0.5 overflow-x-auto [scrollbar-width:thin]"
+        ></div>
         <div class="seg" role="group" data-i18n-aria="view">
           <button
             id="v-tree"
@@ -206,8 +253,10 @@ tree -J -s --du -a -x /home &gt; home-$(date +%F).json</pre
           ><button type="button" data-l="3" aria-pressed="true">3</button
           ><button type="button" data-l="4" aria-pressed="false">4</button>
         </div>
-        <div class="find">
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <div class="find relative max-w-[340px] flex-[1_1_220px]">
+          <svg
+            class="pointer-events-none absolute top-[13px] left-3 text-mute"
+            width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
             <circle
               cx="7.5"
               cy="7.5"
@@ -225,62 +274,98 @@ tree -J -s --du -a -x /home &gt; home-$(date +%F).json</pre
           </svg>
           <input
             id="q"
+            class="min-h-11 w-full rounded-ctl border border-line bg-zone pr-3.5 pl-[38px] text-base"
             type="search"
             autocomplete="off"
             data-i18n-ph="search"
             data-i18n-aria="search"
           />
-          <div id="results" role="listbox"></div>
+          <div
+            id="results"
+            class="absolute top-[50px] right-0 hidden max-h-[60vh] w-[min(440px,92vw)] overflow-auto rounded-xl border border-line bg-bg p-1.5 shadow-[0_18px_40px_rgba(10,20,60,0.22)] [&.open]:block"
+            role="listbox"
+          ></div>
         </div>
       </div>
     </nav>
 
-    <main class="wrap mapui">
-      <div class="stage">
-        <svg id="map" role="img" data-i18n-aria="mapAria"></svg>
-        <div id="tip"></div>
-        <p class="hint" data-i18n="hint"></p>
+    <main
+      class="wrap mapui grid grid-cols-[minmax(0,1fr)_340px] gap-5 pt-4.5 pb-7 max-[940px]:grid-cols-1"
+    >
+      <div
+        class="relative min-[941px]:sticky min-[941px]:top-[76px] min-[941px]:self-start"
+      >
+        <svg
+          id="map"
+          class="block h-[clamp(380px,calc(100vh-150px),820px)] w-full touch-manipulation rounded-xl bg-zone select-none"
+          role="img"
+          data-i18n-aria="mapAria"
+        ></svg>
+        <div
+          id="tip"
+          class="pointer-events-none absolute top-0 left-0 z-3 max-w-[320px] rounded-ctl bg-ink px-3 py-2.25 text-sm leading-[1.35] text-bg opacity-0 transition-opacity duration-100 [&.on]:opacity-100"
+        ></div>
+        <p class="mx-0.5 mt-2 text-xs text-mute" data-i18n="hint"></p>
       </div>
-      <aside>
+      <aside class="flex flex-col gap-4">
         <section class="card" id="sel" aria-live="polite"></section>
         <section class="card">
-          <h3 id="types-h"></h3>
-          <div class="types" id="types"></div>
+          <h3 class="card-h" id="types-h"></h3>
+          <div id="types"></div>
         </section>
         <section class="card">
-          <h3 id="big-h"></h3>
-          <div class="big10" id="big"></div>
+          <h3 class="card-h" id="big-h"></h3>
+          <div id="big"></div>
         </section>
       </aside>
     </main>
 
-    <section class="band mapui">
+    <section class="mapui border-t border-line pt-7 pb-9">
       <div class="wrap">
-        <h2 data-i18n="treeH">Folder tree</h2>
-        <p class="lede" data-i18n="treeLede"></p>
-        <div id="tree" role="tree"></div>
+        <h2
+          class="mb-1 text-[clamp(24px,3vw,32px)] leading-[1.1]"
+          data-i18n="treeH"
+        >
+          Folder tree
+        </h2>
+        <p class="mb-4 max-w-[80ch] text-mute" data-i18n="treeLede"></p>
+        <div
+          id="tree"
+          class="overflow-hidden rounded-xl border border-line"
+          role="tree"
+        ></div>
       </div>
     </section>
 
-    <footer class="mapui">
+    <footer class="mapui bg-zone pt-7.5 pb-10">
       <div class="wrap">
-        <h2 data-i18n="makeH">Make a tree.json</h2>
-        <p class="lede" data-i18n="makeP"></p>
-        <div class="card">
-          <div class="cmd">
-            <pre id="c2">
+        <h2 class="mb-1.5 text-[clamp(22px,2.6vw,28px)]" data-i18n="makeH">
+          Make a tree.json
+        </h2>
+        <p class="mb-3.5 max-w-[70ch] text-mute" data-i18n="makeP"></p>
+        <div class="card max-w-[820px] bg-bg">
+          <div class="flex items-start gap-2.5">
+            <pre
+              id="c2"
+              class="flex-1 overflow-x-auto rounded-lg bg-zone px-3 py-2.5 text-sm leading-normal"
+            >
 tree -J -s --du -a -x /home &gt; home-$(date +%F).json</pre
             >
             <button class="pb" data-copy="c2" data-i18n="copy">Copy</button>
           </div>
-          <p class="small" data-i18n-html="makeTips"></p>
+          <p class="mt-2 text-sm text-mute" data-i18n-html="makeTips"></p>
         </div>
       </div>
     </footer>
 
-    <dialog class="sheet" id="sheet">
-      <div class="sh">
-        <h2 data-i18n="saved">Saved maps</h2>
+    <dialog
+      class="sheet ml-auto h-full max-h-none w-[min(460px,100vw)] bg-bg text-ink shadow-[-20px_0_50px_rgba(5,10,40,0.3)] backdrop:bg-[rgba(5,10,40,0.45)] open:animate-slide"
+      id="sheet"
+    >
+      <div
+        class="sticky top-0 flex items-center justify-between gap-2.5 bg-bg px-4.5 pt-4.5 pb-2"
+      >
+        <h2 class="text-4xl" data-i18n="saved">Saved maps</h2>
         <button class="ib" id="sheetClose" type="button" data-i18n-aria="close">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
             <path
@@ -292,17 +377,28 @@ tree -J -s --du -a -x /home &gt; home-$(date +%F).json</pre
           </svg>
         </button>
       </div>
-      <div class="sb"><div class="savedHost"></div></div>
+      <div class="px-4.5 pt-2 pb-6"><div class="savedHost"></div></div>
     </dialog>
 
-    <div id="mkbar" class="mapui" hidden>
-      <div class="mkin">
-        <span class="mksw"></span>
-        <div><b id="mkCount"></b><span id="mkSum"></span></div>
-        <button class="pb" id="mkView" type="button" data-i18n="viewList">
+    <div
+      id="mkbar"
+      class="mapui fixed inset-x-0 bottom-0 z-15 bg-ink px-[max(16px,3vw)] pt-2.5 pb-[calc(10px+env(safe-area-inset-bottom,0px))] text-bg shadow-[0_-10px_30px_rgba(5,10,40,0.25)]"
+      hidden
+    >
+      <div
+        class="mx-auto flex max-w-[1320px] flex-wrap items-center gap-x-3.5 gap-y-2.5"
+      >
+        <span class="size-3.5 flex-none rounded bg-mk"></span>
+        <div class="flex-[1_1_200px]">
+          <b id="mkCount" class="block font-head text-lg"></b
+          ><span id="mkSum" class="text-sm opacity-75"></span>
+        </div>
+        <button
+          class="pb border-[rgba(160,170,200,0.5)] bg-transparent text-inherit"
+          id="mkView" type="button" data-i18n="viewList">
           View list</button
         ><button
-          class="pb main"
+          class="pb border-mk bg-mk text-on-mk"
           id="mkExport"
           type="button"
           data-i18n="exportCsv"
@@ -312,9 +408,14 @@ tree -J -s --du -a -x /home &gt; home-$(date +%F).json</pre
       </div>
     </div>
 
-    <dialog class="sheet" id="mksheet">
-      <div class="sh">
-        <h2 data-i18n="mkList">Highlighted items</h2>
+    <dialog
+      class="sheet ml-auto h-full max-h-none w-[min(460px,100vw)] bg-bg text-ink shadow-[-20px_0_50px_rgba(5,10,40,0.3)] backdrop:bg-[rgba(5,10,40,0.45)] open:animate-slide"
+      id="mksheet"
+    >
+      <div
+        class="sticky top-0 flex items-center justify-between gap-2.5 bg-bg px-4.5 pt-4.5 pb-2"
+      >
+        <h2 class="text-4xl" data-i18n="mkList">Highlighted items</h2>
         <button class="ib" id="mkClose" type="button" data-i18n-aria="close">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
             <path
@@ -326,14 +427,35 @@ tree -J -s --du -a -x /home &gt; home-$(date +%F).json</pre
           </svg>
         </button>
       </div>
-      <div class="sb" id="mkBody"></div>
+      <div class="px-4.5 pt-2 pb-6" id="mkBody"></div>
     </dialog>
 
-    <div id="drop" data-i18n="drop">Drop a tree -J JSON file to map it</div>
-    <div id="busy" role="status">
-      <div><b id="busyT"></b><span id="busyS"></span></div>
+    <div
+      id="drop"
+      class="fixed inset-0 z-30 hidden place-items-center bg-[rgba(18,64,224,0.9)] p-5 text-center font-head text-5xl leading-[normal] font-semibold text-white [&.on]:grid"
+      data-i18n="drop"
+    >
+      Drop a tree -J JSON file to map it</div>
+    <div
+      id="busy"
+      class="fixed inset-0 z-25 hidden place-items-center bg-[rgba(5,10,40,0.35)] [&.on]:grid"
+      role="status"
+    >
+      <div
+        class="max-w-[90vw] rounded-[14px] bg-bg px-7 py-5.5 text-center shadow-[0_20px_50px_rgba(5,10,40,0.3)]"
+      >
+        <b
+          id="busyT"
+          class="block font-head text-xl leading-[normal] font-semibold wrap-anywhere"
+        ></b
+        ><span id="busyS" class="text-mute"></span>
+      </div>
     </div>
-    <div id="toast" role="alert"></div>
+    <div
+      id="toast"
+      class="fixed bottom-5 left-1/2 z-40 hidden max-w-[min(560px,92vw)] -translate-x-1/2 rounded-xl bg-ink px-4 py-3 text-bg shadow-[0_12px_30px_rgba(5,10,40,0.3)] in-[.has-marks]:bottom-24 [&.on]:block"
+      role="alert"
+    ></div>
 
     <script type="module" src="app.js"></script>
   </body>

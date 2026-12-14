@@ -358,7 +358,7 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
     $("figs").innerHTML = figs
       .map(
         (f) =>
-          `<div class="fig"><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`,
+          `<div class="bg-cob-2 px-4 py-3"><span class="block text-xs opacity-80">${esc(f[0])}</span><b class="block font-head text-3xl leading-[1.2] font-[650] tracking-[-0.015em] wrap-anywhere">${esc(f[1])}</b></div>`,
       )
       .join("");
     document.title = t("titleOf", { name: label(root) });
@@ -388,8 +388,8 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
     $("crumbs").innerHTML = a
       .map(
         (x, k) =>
-          (k ? "<i>/</i>" : "") +
-          `<button data-i="${x.i}">${esc(label(x))}</button>`,
+          (k ? '<i class="flex-none text-mute not-italic">/</i>' : "") +
+          `<button class="min-h-11 rounded-lg p-2 font-medium whitespace-nowrap text-mute last:font-semibold last:text-ink hover:bg-zone" data-i="${x.i}">${esc(label(x))}</button>`,
       )
       .join("");
     $("crumbs").scrollLeft = 1e6;
@@ -460,9 +460,9 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
         const s = w > 44 && hh > 18 ? trunc(d.name, w - 10) : "",
           z = hh > 34 && w > 44 ? fmt(d.s) : "";
         o +=
-          `<g class="leaf${d.dir ? " dir" : ""}" data-i="${d.i}" data-c="${d.cat}"><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="2" fill="${colorOf(d)}"${d.dir ? ' fill-opacity=".72"' : ""}/>` +
+          `<g class="leaf ${d.dir ? " dir" : ""}" data-i="${d.i}" data-c="${d.cat}"><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="2" fill="${colorOf(d)}"${d.dir ? ' fill-opacity=".72"' : ""}/>` +
           (s
-            ? `<text class="lt${d.dir ? " b" : ""}" x="${x + 5}" y="${y + 15}">${esc(s)}</text>`
+            ? `<text class="lt ${d.dir ? " b" : ""}" x="${x + 5}" y="${y + 15}">${esc(s)}</text>`
             : "") +
           (z
             ? `<text class="lt" x="${x + 5}" y="${y + 30}" opacity=".8">${esc(z)}</text>`
@@ -502,12 +502,12 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
         or = r0 + d * ring - 1,
         mid = (a0 + a1) / 2,
         rm = (ir + or) / 2;
-      o += `<g class="leaf${n.dir ? " dir" : ""}" data-i="${n.i}" data-c="${n.cat}"><path d="${arc({ innerRadius: ir, outerRadius: or, startAngle: a0, endAngle: a1 })}" fill="${colorOf(n)}"${n.dir ? ` fill-opacity="${(1 - 0.12 * (d - 1)).toFixed(2)}"` : ""}/>`;
+      o += `<g class="leaf ${n.dir ? " dir" : ""}" data-i="${n.i}" data-c="${n.cat}"><path d="${arc({ innerRadius: ir, outerRadius: or, startAngle: a0, endAngle: a1 })}" fill="${colorOf(n)}"${n.dir ? ` fill-opacity="${(1 - 0.12 * (d - 1)).toFixed(2)}"` : ""}/>`;
       if ((a1 - a0) * rm > 15 && ring > 44) {
         const deg = (mid * 180) / Math.PI,
           s = trunc(n.name, ring - 10, 6.6);
         if (s)
-          o += `<text class="lt${n.dir ? " b" : ""}" transform="rotate(${deg - 90}) translate(${rm},0) rotate(${deg < 180 ? 0 : 180})" text-anchor="middle" dy="4">${esc(s)}</text>`;
+          o += `<text class="lt ${n.dir ? " b" : ""}" transform="rotate(${deg - 90}) translate(${rm},0) rotate(${deg < 180 ? 0 : 180})" text-anchor="middle" dy="4">${esc(s)}</text>`;
       }
       o += "</g>";
     }
@@ -564,7 +564,7 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
       tip.classList.remove("on");
       return;
     }
-    tip.innerHTML = `<b>${esc(n.name)}</b>${esc(fmt(n.s))} · ${esc(t("ofName", { pct: pf(pct(n.s, focus.s)), name: label(focus) }))}${n.dir ? " · " + esc(t(n.files === 1 ? "nFile" : "nFiles", { n: num(n.files) })) : ""}<span>${esc(cn(n.cat))}</span>`;
+    tip.innerHTML = `<b class="block text-md wrap-anywhere">${esc(n.name)}</b>${esc(fmt(n.s))} · ${esc(t("ofName", { pct: pf(pct(n.s, focus.s)), name: label(focus) }))}${n.dir ? " · " + esc(t(n.files === 1 ? "nFile" : "nFiles", { n: num(n.files) })) : ""}<span class="block opacity-75 wrap-anywhere">${esc(cn(n.cat))}</span>`;
     const r = svg.getBoundingClientRect(),
       tw = tip.offsetWidth,
       th = tip.offsetHeight;
@@ -588,13 +588,13 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
       isM = marks.has(n.i),
       cov = markedAnc(n);
     $("sel").innerHTML =
-      `<p class="kind">${esc(n.dir ? (isF ? t("curFolder") : t("folder")) : t("file") + " · " + cn(n.cat))}${isM || cov ? ` <span class="tagm">${esc(t("markedTag"))}</span>` : ""}</p><h2>${esc(label(n))}</h2><p class="path">${esc(pathOf(n))}</p>
-   <div class="size">${esc(fmt(n.s))}</div>
-   <div class="meter"><i style="width:${Math.min(100, pct(n.s, par ? par.s : n.s)).toFixed(2)}%"></i></div>
-   <p class="note">${par ? esc(t("ofName", { pct: pf(pct(n.s, par.s)), name: label(par) })) + " · " : ""}${esc(t("ofAll", { pct: pf(pct(n.s, root.s)) }))}</p>
-   ${n.dir ? `<div class="stats"><div><span>${esc(t("files"))}</span><b>${num(n.files)}</b></div><div><span>${esc(t("folders"))}</span><b>${num(n.dirs)}</b></div></div>` : `<div class="stats"><div><span>${esc(t("bytes"))}</span><b>${num(n.s)}</b></div><div><span>${esc(t("folder"))}</span><b>${esc(trunc(label(par), 120))}</b></div></div>`}
-   <div class="row2">${n.dir && !isF ? `<button class="pb main" id="go">${esc(t("openFolder"))}</button>` : ""}${!n.dir ? `<button class="pb" id="back">${esc(t("selectFolder"))}</button>` : ""}<button class="pb" id="cp">${esc(t("copyPath"))}</button></div>
-   <button class="pb mkb${isM || cov ? " on" : ""}" id="mk" type="button" ${cov ? "disabled" : ""} aria-pressed="${isM || !!cov}">${MKICON}${esc(cov ? t("markedVia", { name: label(cov) }) : t(isM ? "unmark" : "mark"))}</button>`;
+      `<p class="text-xs text-mute">${esc(n.dir ? (isF ? t("curFolder") : t("folder")) : t("file") + " · " + cn(n.cat))}${isM || cov ? ` <span class="ml-1 inline-block rounded-full bg-mk px-2 font-semibold text-on-mk">${esc(t("markedTag"))}</span>` : ""}</p><h2 class="mt-0.5 mb-1 text-3xl leading-[1.15] wrap-anywhere">${esc(label(n))}</h2><p class="mb-3 text-xs text-mute wrap-anywhere">${esc(pathOf(n))}</p>
+   <div class="font-head text-6xl leading-[1.1] font-semibold">${esc(fmt(n.s))}</div>
+   <div class="mt-2.5 mb-1.5 h-2 overflow-hidden rounded-sm bg-zone"><i class="block h-full rounded-sm bg-cob" style="width:${Math.min(100, pct(n.s, par ? par.s : n.s)).toFixed(2)}%"></i></div>
+   <p class="text-sm text-mute">${par ? esc(t("ofName", { pct: pf(pct(n.s, par.s)), name: label(par) })) + " · " : ""}${esc(t("ofAll", { pct: pf(pct(n.s, root.s)) }))}</p>
+   ${n.dir ? `<div class="my-3.5 grid grid-cols-2 gap-2"><div class="rounded-lg bg-zone px-2.5 py-2"><span class="block text-xs text-mute">${esc(t("files"))}</span><b class="text-lg wrap-anywhere">${num(n.files)}</b></div><div class="rounded-lg bg-zone px-2.5 py-2"><span class="block text-xs text-mute">${esc(t("folders"))}</span><b class="text-lg wrap-anywhere">${num(n.dirs)}</b></div></div>` : `<div class="my-3.5 grid grid-cols-2 gap-2"><div class="rounded-lg bg-zone px-2.5 py-2"><span class="block text-xs text-mute">${esc(t("bytes"))}</span><b class="text-lg wrap-anywhere">${num(n.s)}</b></div><div class="rounded-lg bg-zone px-2.5 py-2"><span class="block text-xs text-mute">${esc(t("folder"))}</span><b class="text-lg wrap-anywhere">${esc(trunc(label(par), 120))}</b></div></div>`}
+   <div class="flex flex-wrap gap-2">${n.dir && !isF ? `<button class="pb pb-main" id="go">${esc(t("openFolder"))}</button>` : ""}${!n.dir ? `<button class="pb" id="back">${esc(t("selectFolder"))}</button>` : ""}<button class="pb" id="cp">${esc(t("copyPath"))}</button></div>
+   <button class="pb pb-mk ${isM || cov ? " on" : ""}" id="mk" type="button" ${cov ? "disabled" : ""} aria-pressed="${isM || !!cov}">${MKICON}${esc(cov ? t("markedVia", { name: label(cov) }) : t(isM ? "unmark" : "mark"))}</button>`;
     $("mk").onclick = () => toggleMark(n);
     $("go") && ($("go").onclick = () => setFocus(n));
     $("back") &&
@@ -616,9 +616,9 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
       rows
         .map(
           ([v, k]) =>
-            `<button data-k="${k}" class="${hl === k ? "on" : ""}" title="${esc(t("filterType"))}"><span class="dot" style="background:${CATS[k].c}"></span><span>${esc(cn(k))}</span><em>${esc(fmt(v))} · ${esc(pf(pct(v, f.s)))}</em><span class="tb"><i style="width:${pct(v, rows[0][0]).toFixed(2)}%;background:${CATS[k].c}"></i></span></button>`,
+            `<button data-k="${k}" class="row gap-y-0.5 p-1.5 ${hl === k ? " on" : ""}" title="${esc(t("filterType"))}"><span class="dot" style="background:${CATS[k].c}"></span><span>${esc(cn(k))}</span><em class="row-meta">${esc(fmt(v))} · ${esc(pf(pct(v, f.s)))}</em><span class="col-span-2 col-start-2 h-1.5 overflow-hidden rounded-[3px] bg-zone"><i class="block h-full rounded-[3px]" style="width:${pct(v, rows[0][0]).toFixed(2)}%;background:${CATS[k].c}"></i></span></button>`,
         )
-        .join("") || `<p class="note">${esc(t("noFiles"))}</p>`;
+        .join("") || `<p class="text-sm text-mute">${esc(t("noFiles"))}</p>`;
     const top = [];
     (function walk(x) {
       if (!x.dir) {
@@ -634,9 +634,9 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
         .slice(0, 10)
         .map(
           (x) =>
-            `<button data-i="${x.i}" title="${esc(pathOf(x))}"><span class="dot" style="background:${colorOf(x)}"></span><span>${esc(x.name)}</span><em>${esc(fmt(x.s))}</em></button>`,
+            `<button class="row gap-y-0.5 p-1.5" data-i="${x.i}" title="${esc(pathOf(x))}"><span class="dot" style="background:${colorOf(x)}"></span><span class="truncate">${esc(x.name)}</span><em class="row-meta">${esc(fmt(x.s))}</em></button>`,
         )
-        .join("") || `<p class="note">${esc(t("noFiles"))}</p>`;
+        .join("") || `<p class="text-sm text-mute">${esc(t("noFiles"))}</p>`;
   }
   $("types").addEventListener("click", (e) => {
     const b = e.target.closest("[data-k]");
@@ -702,7 +702,7 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
       const isM = marks.has(n.i),
         st = isM || cov ? "true" : inside.has(n.i) ? "mixed" : "false";
       out.push(
-        `<div class="tr${n === focus ? " on" : ""}${isM ? " mk" : cov ? " cv" : ""}" role="treeitem" style="--l:${l}" ${n.dir ? `aria-expanded="${openN}"` : ""}><button class="ck" type="button" role="checkbox" aria-checked="${st}" data-mk="${n.i}"${cov ? ' aria-disabled="true"' : ""} title="${esc(cov ? t("markedVia", { name: label(cov) }) : t(isM ? "unmark" : "mark"))}" aria-label="${esc(t("mark"))}: ${esc(label(n))}"><i>${st === "true" ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.3 5.7 10 11 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : st === "mixed" ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 7h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' : ""}</i></button><div class="tn">${n.dir && kids.length ? `<button class="tw" data-t="${n.i}" aria-expanded="${openN}" aria-label="${esc(t(openN ? "collapse" : "expand", { name: n.name }))}">${chev}</button>` : '<span class="sp"></span>'}<button class="nm" data-i="${n.i}"><span class="dot" style="background:${colorOf(n)}${n.dir ? ";opacity:.72" : ""}"></span>${esc(label(n))}${n.dir ? "/" : ""}</button></div><div class="tb2"><i style="width:${w.toFixed(2)}%;background:${colorOf(n)}"></i></div><div class="tz">${esc(fmt(n.s))}</div><div class="tc">${n.dir ? esc(t(n.files === 1 ? "nFile" : "nFiles", { n: num(n.files) })) : ""}</div></div>`,
+        `<div class="tr group ${n === focus ? " on" : ""} ${isM ? " mk" : cov ? " cv" : ""}" role="treeitem" style="--l:${l}" ${n.dir ? `aria-expanded="${openN}"` : ""}><button class="ck" type="button" role="checkbox" aria-checked="${st}" data-mk="${n.i}"${cov ? ' aria-disabled="true"' : ""} title="${esc(cov ? t("markedVia", { name: label(cov) }) : t(isM ? "unmark" : "mark"))}" aria-label="${esc(t("mark"))}: ${esc(label(n))}"><i>${st === "true" ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.3 5.7 10 11 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : st === "mixed" ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 7h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' : ""}</i></button><div class="flex items-center gap-0.5 pl-[calc(var(--l)*18px+4px)]">${n.dir && kids.length ? `<button class="tw" data-t="${n.i}" aria-expanded="${openN}" aria-label="${esc(t(openN ? "collapse" : "expand", { name: n.name }))}">${chev}</button>` : '<span class="w-9 flex-none"></span>'}<button class="nm" data-i="${n.i}"><span class="dot" style="background:${colorOf(n)}${n.dir ? ";opacity:.72" : ""}"></span>${esc(label(n))}${n.dir ? "/" : ""}</button></div><div class="h-2 overflow-hidden rounded-sm bg-zone group-[.on]:bg-bg"><i class="block h-full rounded-sm" style="width:${w.toFixed(2)}%;background:${colorOf(n)}"></i></div><div class="text-right font-medium tabular-nums">${esc(fmt(n.s))}</div><div class="text-right text-sm whitespace-nowrap text-mute tabular-nums max-[640px]:hidden">${n.dir ? esc(t(n.files === 1 ? "nFile" : "nFiles", { n: num(n.files) })) : ""}</div></div>`,
       );
       if (n.dir && openN) {
         const lim = limits.get(n.i) || 40;
@@ -711,7 +711,7 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
           .forEach((k) => rows(k, l + 1, cov || (isM ? n : null)));
         if (kids.length > lim)
           out.push(
-            `<div class="tr" style="--l:${l + 1}"><span></span><div class="tn"><span class="sp"></span><button class="more" data-m="${n.i}">${esc(t("more", { a: num(Math.min(100, kids.length - lim)), b: num(kids.length - lim) }))}</button></div></div>`,
+            `<div class="tr" style="--l:${l + 1}"><span></span><div class="flex items-center gap-0.5 pl-[calc(var(--l)*18px+4px)]"><span class="w-9 flex-none"></span><button class="min-h-11 px-2.5 font-medium text-hi" data-m="${n.i}">${esc(t("more", { a: num(Math.min(100, kids.length - lim)), b: num(kids.length - lim) }))}</button></div></div>`,
           );
       }
     })(root, 0, null);
@@ -759,13 +759,13 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
       ? hits
           .map(
             (n, k) =>
-              `<button data-k="${k}" class="${k ? "" : "act"}" role="option"><span class="dot" style="background:${colorOf(n)}"></span><span><span>${esc(n.name)}${n.dir ? "/" : ""}</span><small>${esc(pathOf(n.parent))}</small></span><em>${esc(fmt(n.s))}</em></button>`,
+              `<button data-k="${k}" class="row px-2.5 py-2 ${k ? "" : " act"}" role="option"><span class="dot" style="background:${colorOf(n)}"></span><span><span class="block truncate">${esc(n.name)}${n.dir ? "/" : ""}</span><small class="block truncate text-xs text-mute">${esc(pathOf(n.parent))}</small></span><em class="row-meta">${esc(fmt(n.s))}</em></button>`,
           )
           .join("") +
         (total > 60
-          ? `<p>${esc(t("topMatches", { n: num(total) }))}</p>`
+          ? `<p class="mx-2.5 my-2 text-sm text-mute">${esc(t("topMatches", { n: num(total) }))}</p>`
           : "")
-      : `<p>${esc(t("noMatch"))}</p>`;
+      : `<p class="mx-2.5 my-2 text-sm text-mute">${esc(t("noMatch"))}</p>`;
     res.classList.add("open");
   }
   q.addEventListener("input", () => {
@@ -974,11 +974,11 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
     $("savedCount").textContent = num(metas.length);
     const used = metas.reduce((a, m) => a + (m.bytes || 0), 0);
     const html = !db
-      ? `<p class="none">${esc(t("noStore"))}</p>`
+      ? `<p class="text-mute">${esc(t("noStore"))}</p>`
       : !metas.length
-        ? `<p class="none">${esc(t("savedNone"))}</p>`
-        : `<ul class="svl">${metas.map((m) => `<li class="sv${m.id === current ? " on" : ""}" data-id="${esc(m.id)}">${renaming === m.id ? `<input value="${esc(m.name)}" data-ren-in aria-label="${esc(t("rename"))}" maxlength="120">` : `<button class="svo" type="button" data-open>${m.id === current ? `<span class="tag">${esc(t("showing"))}</span>` : ""}<b>${esc(m.name)}</b><span>${esc(m.root === "." || !m.root ? t("root") : m.root)} · ${esc(fmt(m.total))} · ${esc(t(m.files === 1 ? "nFile" : "nFiles", { n: num(m.files) }))}${m.marks && m.marks.length ? " · " + esc(t("savedMarks", { n: num(m.marks.length) })) : ""}</span><span>${esc(t("added", { date: dateF(m.added) }))}</span></button><div class="sva"><button class="ib" type="button" data-ren title="${esc(t("rename"))}" aria-label="${esc(t("rename"))}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 11.5V13h1.5l7.4-7.4-1.5-1.5L3 11.5zM12.6 4.9l-1.5-1.5 1-1 1.5 1.5-1 1z" fill="currentColor"/></svg></button><button class="ib${armed === m.id ? " armed" : ""}" type="button" data-del aria-label="${esc(t("del"))}">${armed === m.id ? esc(t("confirmDel")) : '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2h6v1.5h3V5H2V3.5h3V2zm-1.5 4h9l-.7 8H4.2l-.7-8z" fill="currentColor"/></svg>'}</button></div>`}</li>`).join("")}</ul>
-   <div class="svfoot"><p>${esc(t("storageUse", { size: fmt(used) }))} · ${esc(t("savedNote"))}</p><button class="pb warn" type="button" data-clear>${esc(armed === "*" ? t("confirmClear") : t("clearAll"))}</button></div>`;
+        ? `<p class="text-mute">${esc(t("savedNone"))}</p>`
+        : `<ul class="flex flex-col gap-2">${metas.map((m) => `<li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 rounded-xl border border-line py-1.5 pr-2 pl-1.5 [&.on]:border-hi [&.on]:bg-zone ${m.id === current ? " on" : ""}" data-id="${esc(m.id)}">${renaming === m.id ? `<input class="col-span-full min-h-11 rounded-lg border border-hi bg-bg px-2.5 text-base" value="${esc(m.name)}" data-ren-in aria-label="${esc(t("rename"))}" maxlength="120">` : `<button class="flex flex-col gap-0.5 rounded-lg px-2.5 py-2 text-left hover:bg-zone" type="button" data-open>${m.id === current ? `<span class="text-xs font-semibold text-hi">${esc(t("showing"))}</span>` : ""}<b class="font-head text-lg wrap-anywhere">${esc(m.name)}</b><span class="text-sm text-mute wrap-anywhere">${esc(m.root === "." || !m.root ? t("root") : m.root)} · ${esc(fmt(m.total))} · ${esc(t(m.files === 1 ? "nFile" : "nFiles", { n: num(m.files) }))}${m.marks && m.marks.length ? " · " + esc(t("savedMarks", { n: num(m.marks.length) })) : ""}</span><span class="text-sm text-mute wrap-anywhere">${esc(t("added", { date: dateF(m.added) }))}</span></button><div class="flex gap-1"><button class="ib" type="button" data-ren title="${esc(t("rename"))}" aria-label="${esc(t("rename"))}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 11.5V13h1.5l7.4-7.4-1.5-1.5L3 11.5zM12.6 4.9l-1.5-1.5 1-1 1.5 1.5-1 1z" fill="currentColor"/></svg></button><button class="ib ${armed === m.id ? " armed" : ""}" type="button" data-del aria-label="${esc(t("del"))}">${armed === m.id ? esc(t("confirmDel")) : '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2h6v1.5h3V5H2V3.5h3V2zm-1.5 4h9l-.7 8H4.2l-.7-8z" fill="currentColor"/></svg>'}</button></div>`}</li>`).join("")}</ul>
+   <div class="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2"><p class="text-sm text-mute">${esc(t("storageUse", { size: fmt(used) }))} · ${esc(t("savedNote"))}</p><button class="pb pb-warn" type="button" data-clear>${esc(armed === "*" ? t("confirmClear") : t("clearAll"))}</button></div>`;
     document
       .querySelectorAll(".savedHost")
       .forEach((h) => (h.innerHTML = html));
@@ -1124,11 +1124,11 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
     const items = markItems(),
       sep = sepVal();
     $("mkBody").innerHTML = !items.length
-      ? `<p class="none">${esc(t("mkNone"))}</p>`
-      : `<p class="note">${esc($("mkCount").textContent)} · ${esc($("mkSum").textContent)}</p>
-   <div class="mkctl"><label class="sepl" for="sepSel">${esc(t("sep"))}<select id="sepSel"><option value=","${sep === "," ? " selected" : ""}>${esc(t("comma"))}</option><option value=";"${sep === ";" ? " selected" : ""}>${esc(t("semicolon"))}</option></select></label>
-   <button class="pb main" type="button" data-export>${esc(t("exportCsv"))}</button><button class="pb warn" type="button" data-mkclear>${esc(t(mkArmed ? "mkConfirm" : "mkClear"))}</button></div>
-   <ul class="mkl">${items.map((n) => `<li><button class="mko" type="button" data-go="${n.i}"><span class="dot" style="background:${colorOf(n)}${n.dir ? ";opacity:.72" : ""}"></span><span><b>${esc(label(n))}${n.dir ? "/" : ""}</b><small>${esc(pathOf(n))}</small></span><em>${esc(fmt(n.s))}</em></button><button class="ib" type="button" data-rm="${n.i}" aria-label="${esc(t("remove"))}: ${esc(label(n))}" title="${esc(t("remove"))}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>`).join("")}</ul>`;
+      ? `<p class="text-mute">${esc(t("mkNone"))}</p>`
+      : `<p class="text-sm text-mute">${esc($("mkCount").textContent)} · ${esc($("mkSum").textContent)}</p>
+   <div class="mt-3 mb-3.5 flex flex-wrap items-center gap-2"><label class="flex flex-[1_1_100%] items-center gap-2 text-sm text-mute" for="sepSel">${esc(t("sep"))}<select id="sepSel" class="min-h-11 flex-1 rounded-ctl border border-line bg-zone px-2.5 text-base text-ink"><option value=","${sep === "," ? " selected" : ""}>${esc(t("comma"))}</option><option value=";"${sep === ";" ? " selected" : ""}>${esc(t("semicolon"))}</option></select></label>
+   <button class="pb pb-main" type="button" data-export>${esc(t("exportCsv"))}</button><button class="pb pb-warn" type="button" data-mkclear>${esc(t(mkArmed ? "mkConfirm" : "mkClear"))}</button></div>
+   <ul class="flex flex-col gap-1">${items.map((n) => `<li class="grid grid-cols-[minmax(0,1fr)_auto] items-center border-b border-line"><button class="row px-1.5 py-2.5" type="button" data-go="${n.i}"><span class="dot" style="background:${colorOf(n)}${n.dir ? ";opacity:.72" : ""}"></span><span><b class="block font-semibold wrap-anywhere">${esc(label(n))}${n.dir ? "/" : ""}</b><small class="block text-xs text-mute wrap-anywhere">${esc(pathOf(n))}</small></span><em class="row-meta">${esc(fmt(n.s))}</em></button><button class="ib" type="button" data-rm="${n.i}" aria-label="${esc(t("remove"))}: ${esc(label(n))}" title="${esc(t("remove"))}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>`).join("")}</ul>`;
   }
   function exportCsv() {
     const items = markItems();
@@ -1240,7 +1240,7 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
   /* ---------- opening files ---------- */
   let toastT;
   function toast(title, msg) {
-    $("toast").innerHTML = `<b>${esc(title)}</b>${msg ? esc(msg) : ""}`;
+    $("toast").innerHTML = `<b class="block">${esc(title)}</b>${msg ? esc(msg) : ""}`;
     $("toast").classList.add("on");
     clearTimeout(toastT);
     toastT = setTimeout(() => $("toast").classList.remove("on"), 7000);
