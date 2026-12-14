@@ -305,6 +305,9 @@ Styling uses **Tailwind CSS v4**, compiled at build time by `@tailwindcss/vite`.
   - `has-map` toggles the `.mapui` sections and hides `.welcome`;
   - `has-marks` reserves space for the bottom highlight bar.
 - **Dialogs:** side sheets (`dialog.sheet`: saved maps, highlighted list) and the centered "make a map" modal (`#makedlg`) open with `showModal()` (falling back to the `open` attribute), and close with their ✕ button, a click on the backdrop or Esc. The global shortcuts (Esc/Backspace, `/`, M) are ignored while a dialog is open.
+  - The browser gives every modal dialog `max-width`/`max-height: calc(100% - 38px)`, which beats a `w-*`: keep `max-w-none` (and `max-h-none` on sheets) so sheets go full width on phones. Sheets use `h-dvh` so they follow the mobile address bar.
+  - A modal that can be taller than the screen is a flex column (`open:flex`, never a bare `flex`, which would show it while closed) with `overflow-hidden`: header and footer `flex-none`, body `min-h-0 flex-1 overflow-y-auto`, so the action buttons stay visible.
+  - Check them at 320×568 and in landscape (740×360) with a mobile viewport.
 - **Confirming destructive actions:** use a second click on the same button (the `arm()` pattern; the confirmation resets after 3.5 s), not `confirm()`.
 
 ## Testing
