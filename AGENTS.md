@@ -152,7 +152,8 @@ There is no framework. Each part of the UI has a function that rebuilds its HTML
 | `tree()`                             | Folder tree (40 children per folder, then "show more" in steps of 100)         |
 | `renderSaved()`                      | Saved-maps list (rendered into every `.savedHost`)                             |
 | `renderMarks()` / `renderMarkList()` | Bottom highlight bar / highlighted-items sheet                                 |
-| `marksChanged(save)`                 | Call after any change to `marks`; re-renders and saves to storage (debounced)  |
+| `marksChanged(save)`                 | Call after any change to `marks`; re-renders and saves to storage (debounced, `saveMarks()`) |
+| `goHome()`                           | Back to the welcome hero (the `#home` logo button): flushes a pending `saveMarks()`, then unloads the map (`root = null`, `current = null`) and removes `has-map`/`has-marks`. The map stays saved |
 
 Event handling:
 
@@ -300,7 +301,7 @@ Styling uses **Tailwind CSS v4**, compiled at build time by `@tailwindcss/vite`.
   - focus is visible;
   - motion is off under `prefers-reduced-motion`.
 - **Narrow screens:** the layout must work at 400 px wide with no sideways scrolling.
-- **Welcome hero:** with no map open, the header shows the `.welcome` hero: the "mabyte" wordmark (an `h1`, with "byte" in `text-mk`), the `tagline`, `emptySub` and three feature pills (`featMap`, `featLocal`, `featCsv`). It is static markup translated by `applyStatic()`. The map headline (`#headline`, `#subline`) and the small brand row are `.mapui`, so they only show once a map is open.
+- **Welcome hero:** with no map open, the header shows the `.welcome` hero: the "mabyte" wordmark (an `h1`, with "byte" in `text-mk`), the `tagline`, `emptySub` and three feature pills (`featMap`, `featLocal`, `featCsv`). It is static markup translated by `applyStatic()`. The map headline (`#headline`, `#subline`) and the small brand button (`#home`) are `.mapui`, so they only show once a map is open; clicking that logo calls `goHome()`. A reload still reopens the most recently opened map.
 - **Body classes:**
   - `has-map` toggles the `.mapui` sections and hides `.welcome`;
   - `has-marks` reserves space for the bottom highlight bar.

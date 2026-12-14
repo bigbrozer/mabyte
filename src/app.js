@@ -315,14 +315,41 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
     renderMarks();
     if (save) {
       clearTimeout(mkT);
-      mkT = setTimeout(() => {
-        const m = metas.find((x) => x.id === current);
-        if (m && db) {
-          m.marks = [...marks];
-          putMeta(m).then(renderSaved, () => {});
-        }
-      }, 300);
+      mkT = setTimeout(saveMarks, 300);
     }
+  }
+  function saveMarks() {
+    mkT = null;
+    const m = metas.find((x) => x.id === current);
+    if (m && db) {
+      m.marks = [...marks];
+      putMeta(m).then(renderSaved, () => {});
+    }
+  }
+
+  /* Back to the welcome screen (hero): unload the map, keep it saved. */
+  function goHome() {
+    if (mkT) {
+      clearTimeout(mkT);
+      saveMarks();
+    }
+    nodes = [];
+    root = focus = sel = null;
+    current = null;
+    hl = -1;
+    marks = new Set();
+    expanded.clear();
+    limits.clear();
+    q.value = "";
+    res.classList.remove("open");
+    tip.classList.remove("on");
+    svg.innerHTML = "";
+    $("tree").innerHTML = "";
+    $("mkbar").hidden = true;
+    document.body.classList.remove("has-map", "has-marks");
+    document.title = t("titleOf", { name: t("tagline") });
+    renderSaved();
+    scrollTo(0, 0);
   }
 
   /* ---------- header ---------- */
@@ -1092,6 +1119,8 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
   $("sheet").addEventListener("click", (e) => {
     if (e.target === $("sheet")) $("sheet").close();
   });
+
+  $("home").onclick = goHome;
 
   /* ---------- "make a map" dialog: how to run tree ---------- */
   const makeDlg = $("makedlg");

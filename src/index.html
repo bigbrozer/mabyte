@@ -16,8 +16,12 @@
         <div
           class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5"
         >
-          <div
-            class="mapui flex items-center gap-2.5 font-head text-md leading-[normal] font-semibold opacity-92"
+          <button
+            type="button"
+            id="home"
+            class="mapui -ml-2 flex min-h-11 items-center gap-2.5 rounded-ctl px-2 font-head text-md leading-[normal] font-semibold opacity-92 hover:bg-white/10 hover:opacity-100 focus-visible:outline-white"
+            data-i18n-title="home"
+            data-i18n-aria="home"
           >
             <svg
               class="flex-none"
@@ -46,7 +50,7 @@
                 opacity=".45"
               /></svg
             ><span data-i18n="brand">mabyte</span>
-          </div>
+          </button>
           <div class="ml-auto flex flex-wrap gap-2">
             <button class="btn" id="makeBtn" type="button" data-i18n="makeBtn">
               Make a map
