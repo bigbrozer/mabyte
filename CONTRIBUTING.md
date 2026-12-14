@@ -104,7 +104,14 @@ See the checklist in [AGENTS.md](AGENTS.md#testing) before submitting.
    * Write a clear and concise title for your pull request and provide a detailed description of your changes.
 
 2. **Test the image:**
-   * CI builds and publishes the image of every pull request as `bigbrozer/mabyte:pr-<N>`:
+   * CI builds the image of every pull request to check it. On your first pull request, the CI run waits until I approve it.
+   * A pull request from a fork is built but not published (forks get no Docker Hub credentials). Test it locally on <http://localhost:8080/>:
+
+     ```bash
+     task tests
+     ```
+
+   * Only pull requests from branches of this repository are published, as `bigbrozer/mabyte:pr-<N>`:
 
      ```bash
      docker run --rm -p 8080:8080 bigbrozer/mabyte:pr-<N>

@@ -43,12 +43,12 @@ The page is served with a strict Content-Security-Policy (`connect-src 'none'`).
 
 Image tags:
 
-| Tag              | What it is                                                 |
-|------------------|------------------------------------------------------------|
-| `latest`         | The latest release                                         |
-| `YY.M.MICRO`     | A release ([CalVer](https://calver.org/), e.g. `26.12.0`)  |
-| `YY.M`           | The latest release of that month                           |
-| `pr-<N>`         | The build of pull request `<N>`, to test it before release |
+| Tag          | What it is                                                                                  |
+|--------------|---------------------------------------------------------------------------------------------|
+| `latest`     | The latest release                                                                          |
+| `YY.M.MICRO` | A release ([CalVer](https://calver.org/), e.g. `26.12.0`)                                   |
+| `YY.M`       | The latest release of that month                                                            |
+| `pr-<N>`     | The build of pull request `<N>` from a branch of this repository, to test it before release |
 
 ## Contributing
 
