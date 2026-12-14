@@ -1,5 +1,6 @@
 {
   "name": "mabyte",
+  "description": "Map your bytes from tree's JSON files",
   "private": true,
   "type": "module",
   "scripts": {

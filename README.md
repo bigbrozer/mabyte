@@ -1,6 +1,8 @@
 # mabyte
 
-An offline disk usage map. Open a `tree -J` listing of any disk or folder and explore it as a treemap or a sunburst, with a folder tree, search, a breakdown by file type and the largest files. Highlight files and folders, then export them as CSV.
+**Map your bytes from tree's JSON files.**
+
+mabyte is an offline disk usage map. Open a `tree -J` listing of any disk or folder and explore it as a treemap or a sunburst, with a folder tree, search, a breakdown by file type and the largest files. Highlight files and folders, then export them as CSV.
 
 Everything runs in your browser. The listing never leaves your computer: there is no server-side code and no network request, and the maps you open are kept in your browser storage.
 
