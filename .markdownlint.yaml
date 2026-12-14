@@ -3,5 +3,8 @@ MD013: false
 MD033:
   allowed_elements:
     - center
+    - h1
     - iframe
+    - img
     - p
+    - strong

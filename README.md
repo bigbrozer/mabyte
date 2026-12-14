@@ -1,6 +1,10 @@
-# mabyte
+<h1 align="center">
+  <img src=".readme/logo.webp" alt="mabyte" width="600">
+</h1>
 
-**Map your bytes from tree's JSON files.**
+<p align="center"><strong>Map your bytes from tree's JSON files.</strong></p>
+
+---
 
 mabyte is an offline disk usage map. Open a `tree -J` listing of any disk or folder and explore it as a treemap or a sunburst, with a folder tree, search, a breakdown by file type and the largest files. Highlight files and folders, then export them as CSV.
 

@@ -49,6 +49,7 @@ docker-bake.hcl     build target and its version variables
 compose.yaml        deployment example (read-only, no capabilities); compose.dev.yaml for `task tests`
 .github/workflows/  ci.yaml (image per PR/branch), cd.yaml (release on tag)
 .claude/skills/     release/ (the /release skill)
+.readme/            README images (logo.webp)
 ```
 
 | File              | What it holds                                                                                                                                                                             | Edit? |
