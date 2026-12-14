@@ -225,7 +225,7 @@ The storage names keep the project's old `diskmap` prefix on purpose: renaming t
 Behavior:
 
 - When a file is opened again and its name, total size and file count all match an existing entry, the entry is updated (keeping its name, date added and highlights). No duplicate is created.
-- At startup, the most recently opened map (highest `opened`) is reopened automatically.
+- At startup (and on every reload), the page always shows the welcome hero: no map is reopened automatically. The saved maps are listed there, most recently opened (highest `opened`) first.
 - If IndexedDB can't be opened (some browsers block it on `file://`, and private windows may too), `db = null`. Everything still works for the session, and the saved-maps area shows `noStore`.
 
 **Changing the schema:** bump the version in `indexedDB.open('diskmap', N)`, migrate in `onupgradeneeded`, and never break maps users have already saved. New `meta` fields must be optional, with defaults when read (`m.marks || []`).
@@ -301,7 +301,7 @@ Styling uses **Tailwind CSS v4**, compiled at build time by `@tailwindcss/vite`.
   - focus is visible;
   - motion is off under `prefers-reduced-motion`.
 - **Narrow screens:** the layout must work at 400 px wide with no sideways scrolling.
-- **Welcome hero:** with no map open, the header shows the `.welcome` hero: the "mabyte" wordmark (an `h1`, with "byte" in `text-mk`), the `tagline`, `emptySub` and three feature pills (`featMap`, `featLocal`, `featCsv`). It is static markup translated by `applyStatic()`. The map headline (`#headline`, `#subline`) and the small brand button (`#home`) are `.mapui`, so they only show once a map is open; clicking that logo calls `goHome()`. A reload still reopens the most recently opened map.
+- **Welcome hero:** with no map open, the header shows the `.welcome` hero: the "mabyte" wordmark (an `h1`, with "byte" in `text-mk`), the `tagline`, `emptySub` and three feature pills (`featMap`, `featLocal`, `featCsv`). It is static markup translated by `applyStatic()`. The map headline (`#headline`, `#subline`) and the small brand button (`#home`) are `.mapui`, so they only show once a map is open; clicking that logo calls `goHome()`. A reload also comes back to the hero.
 - **Body classes:**
   - `has-map` toggles the `.mapui` sections and hides `.welcome`;
   - `has-marks` reserves space for the bottom highlight bar.
@@ -323,7 +323,8 @@ await pg.goto('file:///path/to/dist/index.html')
 await pg.set_input_files('#file', 'tree.json')          # open a listing
 await pg.click('#tree .tr:nth-child(4) .ck')            # highlight a folder
 await pg.keyboard.press('m')                            # highlight the selected item
-await pg.reload()                                       # saved map + highlights must come back
+await pg.reload()                                       # back on the welcome hero
+await pg.click('.savedHost [data-open]')               # saved map + highlights must come back
 async with pg.expect_download() as dl: await pg.click('#mkExport')
 ```
 
@@ -331,7 +332,7 @@ Checklist before handing over a change:
 
 - [ ] No `pageerror` or console errors (collect them with `pg.on('pageerror')` and console `error`).
 - [ ] Welcome screen (no saved maps) → open file → map, panel, tree, search, sunburst, levels all work.
-- [ ] Reloading reopens the last map; the saved-maps sheet can open, rename and delete (with the two-step confirm).
+- [ ] Reloading shows the welcome hero; reopening a saved map brings its highlights back; the saved-maps sheet can open, rename and delete (with the two-step confirm).
 - [ ] Highlighting rules hold (a folder absorbs its children; covered items can't be toggled); the CSV content is correct for both separators.
 - [ ] Every new string is translated in all languages, and switching language re-renders every view.
 - [ ] Light and dark, 1280 px and 400 px wide.

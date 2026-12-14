@@ -1413,8 +1413,8 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
     } catch (e) {
       db = null;
     }
+    // Always start on the welcome hero: saved maps are listed there, most recent first.
     await refreshSaved();
-    if (metas.length) await openSaved(metas[0].id);
   }
   start();
 }
