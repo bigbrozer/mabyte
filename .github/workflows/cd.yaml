@@ -58,6 +58,9 @@ jobs:
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
+          labels: |
+            org.opencontainers.image.title=mabyte
+            org.opencontainers.image.description=Map your bytes from tree's JSON files
 
       - name: Build and push
         uses: docker/bake-action@v6
@@ -74,6 +77,7 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           repository: ${{ env.MABYTE_IMAGE }}
+          short-description: "Map your bytes from tree's JSON files"
 
   release:
     name: Release

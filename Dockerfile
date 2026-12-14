@@ -18,6 +18,9 @@ RUN npm run build
 
 FROM caddy:${CADDY_VERSION}-alpine
 
+LABEL org.opencontainers.image.title="mabyte" \
+  org.opencontainers.image.description="Map your bytes from tree's JSON files"
+
 # Caddy writes nothing at runtime (no admin API, no TLS, no autosave), but give it a writable home anyway.
 ENV XDG_CONFIG_HOME="/tmp/caddy/config" \
   XDG_DATA_HOME="/tmp/caddy/data"

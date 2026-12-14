@@ -40,6 +40,9 @@ jobs:
           tags: |
             type=ref,event=pr
             type=ref,event=branch
+          labels: |
+            org.opencontainers.image.title=mabyte
+            org.opencontainers.image.description=Map your bytes from tree's JSON files
 
       - name: Build and push
         uses: docker/bake-action@v6
