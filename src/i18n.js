@@ -15,7 +15,7 @@ window.MABYTE_I18N = {
     featCsv: "Highlight and export as CSV",
     emptySub:
       "Open a JSON file made with tree -J. Every map you open is kept in this browser, so you can come back to it later.",
-    dropHere: "Drop a tree.json file here",
+    dropHere: "Drop a tree's JSON file here",
     choose: "Choose a file",
     orDrop: "or drag it anywhere on this page",
     saved: "Saved maps",
@@ -152,7 +152,7 @@ window.MABYTE_I18N = {
     featCsv: "Mise en évidence et export CSV",
     emptySub:
       "Ouvrez un fichier JSON produit par tree -J. Chaque carte ouverte est gardée dans ce navigateur pour y revenir plus tard.",
-    dropHere: "Déposez un fichier tree.json ici",
+    dropHere: "Déposez un fichier JSON de tree ici",
     choose: "Choisir un fichier",
     orDrop: "ou glissez-le n’importe où sur la page",
     saved: "Cartes enregistrées",
