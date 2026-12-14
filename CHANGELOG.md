@@ -4,6 +4,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 26.12.2 - 2026-12-14
+
+### <!-- 3 -->📚 Documentation
+
+* **readme**: Add the mabyte logo
+
 ## 26.12.1 - 2026-12-14
 
 ### <!-- 0 -->🚀 Features

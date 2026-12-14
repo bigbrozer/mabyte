@@ -49,6 +49,7 @@ docker-bake.hcl     build target and its version variables
 compose.yaml        deployment example (read-only, no capabilities); compose.dev.yaml for `task tests`
 .github/workflows/  ci.yaml (image per PR/branch), cd.yaml (release on tag)
 .claude/skills/     release/ (the /release skill)
+.readme/            README images (logo.webp)
 ```
 
 | File              | What it holds                                                                                                                                                                             | Edit? |
@@ -376,7 +377,7 @@ The workflow is the same as the `comfyture` project's.
   | `tag` | Annotated tag `vX` whose message is the changelog section (refuses if not bumped or already tagged) |
   | `clean*` | Remove the test containers, the builder cache and images |
 
-- **CI** (`.github/workflows/ci.yaml`): every PR and every push to `main` builds and pushes the image, tagged `pr-<N>` or `main`. **The `pr-<N>` image is how a release is tested before merging.**
+- **CI** (`.github/workflows/ci.yaml`): every PR and every push to `main` builds the image. It logs in and pushes (tagged `pr-<N>` or `main`) only for pushes and PRs from this repo's own branches (`PUSH` in the job's `env`). PRs from forks and Dependabot get no secrets, so they only build; every outside contributor's run waits for the maintainer's approval (repo setting). **Never switch to `pull_request_target`**: it would run fork code with the Docker Hub token. **The `pr-<N>` image is how a release is tested before merging** (release PRs come from `release/<VERSION>`, an internal branch).
 - **CD** (`.github/workflows/cd.yaml`), on a `v*.*.*` tag:
   - image tags `<VERSION>`, `<YY.M>` and `latest`;
   - Docker Hub README (from `README.md`);

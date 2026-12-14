@@ -78,6 +78,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           repository: ${{ env.MABYTE_IMAGE }}
           short-description: "Map your bytes from tree's JSON files"
+          enable-url-completion: true
 
   release:
     name: Release

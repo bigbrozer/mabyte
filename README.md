@@ -1,6 +1,10 @@
-# mabyte
+<h1 align="center">
+  <img src=".readme/logo.webp" alt="mabyte" width="600">
+</h1>
 
-**Map your bytes from tree's JSON files.**
+<p align="center"><strong>Map your bytes from tree's JSON files.</strong></p>
+
+---
 
 mabyte is an offline disk usage map. Open a `tree -J` listing of any disk or folder and explore it as a treemap or a sunburst, with a folder tree, search, a breakdown by file type and the largest files. Highlight files and folders, then export them as CSV.
 
@@ -43,12 +47,12 @@ The page is served with a strict Content-Security-Policy (`connect-src 'none'`).
 
 Image tags:
 
-| Tag              | What it is                                                 |
-|------------------|------------------------------------------------------------|
-| `latest`         | The latest release                                         |
-| `YY.M.MICRO`     | A release ([CalVer](https://calver.org/), e.g. `26.12.0`)  |
-| `YY.M`           | The latest release of that month                           |
-| `pr-<N>`         | The build of pull request `<N>`, to test it before release |
+| Tag          | What it is                                                                                  |
+|--------------|---------------------------------------------------------------------------------------------|
+| `latest`     | The latest release                                                                          |
+| `YY.M.MICRO` | A release ([CalVer](https://calver.org/), e.g. `26.12.0`)                                   |
+| `YY.M`       | The latest release of that month                                                            |
+| `pr-<N>`     | The build of pull request `<N>` from a branch of this repository, to test it before release |
 
 ## Contributing
 
