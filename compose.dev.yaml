@@ -1,0 +1,5 @@
+services:
+  mabyte:
+    image: "bigbrozer/mabyte:latest"
+    pull_policy: "never"
+    restart: "no"

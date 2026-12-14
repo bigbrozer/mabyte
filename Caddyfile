@@ -1,0 +1,29 @@
+# Serves the single-file app. The page is fully offline: the CSP lets it run its own
+# inline script and styles, and blocks every network request (connect-src falls back to 'none').
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:8080 {
+	root * /srv
+	file_server
+	encode zstd gzip
+
+	header {
+		Content-Security-Policy "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		Cache-Control "no-cache"
+		-Server
+	}
+
+	# Access log, without the container healthcheck (busybox wget).
+	log {
+		output stdout
+		format console
+	}
+	@healthcheck header User-Agent Wget
+	log_skip @healthcheck
+}

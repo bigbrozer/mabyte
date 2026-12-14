@@ -1,0 +1,65 @@
+version: "3"
+
+silent: true
+
+vars:
+  NODE_VERSION:
+    sh: "awk '/^nodejs /{print $2}' .tool-versions"
+
+tasks:
+  dev:
+    desc: "Run the dev server with live reload"
+    cmds:
+      - npm run dev
+
+  dist:
+    desc: "Build dist/index.html, the single file users open"
+    cmds:
+      - npm run build
+
+  bump:
+    desc: "Bump versions and update the changelog"
+    cmds:
+      - scripts/bump.sh
+
+  clean:
+    desc: "Clean everything"
+    deps: ["clean:tests", "clean:docker"]
+
+  clean:docker:
+    desc: "Cleanup docker builder and image"
+    cmds:
+      - docker builder prune -a -f
+      - docker image prune -a -f
+
+  clean:tests:
+    desc: "Cleanup test artifacts"
+    cmds:
+      - docker compose -f compose.yaml -f compose.dev.yaml down -v
+
+  build:
+    desc: "Build the docker image"
+    dotenv: ["metadata.env"]
+    env:
+      NODE_VERSION: "{{.NODE_VERSION}}"
+    cmds:
+      - docker buildx bake build --load --set "*.tags=${MABYTE_IMAGE}:latest"
+
+  preview-changelog:
+    desc: "Preview next changelog"
+    cmds:
+      - git cliff --unreleased --tag "$(scripts/next-version.sh)"
+
+  tag:
+    desc: "Create a new tag for this release"
+    prompt: "You are about to create a new release. Continue ?"
+    cmds:
+      - scripts/tag.sh
+      - echo "Now, push commit with tags (git push origin --tags) to create the release."
+
+  tests:
+    desc: "Run the image locally on http://localhost:8080"
+    deps:
+      - build
+    cmds:
+      - docker compose -f compose.yaml -f compose.dev.yaml up
