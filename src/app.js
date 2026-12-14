@@ -846,6 +846,7 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
   $("v-sun").setAttribute("aria-pressed", view === "sun");
   document.addEventListener("keydown", (e) => {
     if (e.target.closest("input,textarea,select")) return;
+    if (document.querySelector("dialog[open]")) return;
     if (e.key === "Escape" || e.key === "Backspace") {
       if (focus && focus.parent) {
         e.preventDefault();
@@ -862,8 +863,7 @@ const d3 = { hierarchy, treemap, treemapSquarify, arc };
       root &&
       !e.ctrlKey &&
       !e.metaKey &&
-      !e.altKey &&
-      !document.querySelector("dialog[open]")
+      !e.altKey
     ) {
       e.preventDefault();
       toggleMark(sel);
